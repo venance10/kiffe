@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Sandrine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff7eb9, #ff65a3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    max-width: 700px;
+    width: 100%;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+.initial-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ff1493;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #ff1493;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff1493;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Section cachée */
+.hidden-section {
+    display: none;
+    opacity: 0;
+    margin-top: 20px;
+    flex-direction: column;
+    align-items: center;
+    transition: opacity 0.5s ease;
+}
+
+.hidden-section.show {
+    display: flex;
+    opacity: 1;
+}
+
+@media(min-width: 600px) {
+    .hidden-section {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+}
+
+.hidden-section video {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 20px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    margin-right: 20px;
+}
+
+.hidden-section .message {
+    max-width: 400px;
+    text-align: justify;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Photo initiale -->
+    <img src="s.jpeg" alt="Sandrine" class="initial-photo">
+
+    <h1>Pour Sandrine 💖</h1>
+    <p>Une petite surprise pour toi 🌸</p>
+
+    <!-- Bouton toggle -->
+    <button onclick="toggleSection()">Cliquer pour voir / fermer 💌</button>
+
+    <!-- Section cachée avec vidéo + texte -->
+    <div class="hidden-section" id="hiddenSection">
+        <video src="sv.mp4" controls muted></video>
+        <div class="message">
+            Chère Sandrine, 🌷<br><br>
+            Depuis que tu es dans ma vie, chaque jour est plus lumineux et rempli de joie.  
+            Ton sourire illumine mes journées et ton rire réchauffe mon cœur.  
+            Je pense à toi à chaque instant et je t’aime plus que les mots ne peuvent le dire. 💖<br><br>
+            Merci d’être cette personne exceptionnelle et unique.  
+            Que cette journée te rappelle à quel point tu es aimée et précieuse. ✨💌<br><br>
+            Avec tout mon amour,
+        </div>
+    </div>
+
+</div>
+
+<script>
+function toggleSection() {
+    const section = document.getElementById("hiddenSection");
+    const video = section.querySelector("video");
+
+    if(section.classList.contains("show")) {
+        section.classList.remove("show");
+        if(video) video.pause(); // pause la vidéo si on ferme
+    } else {
+        section.classList.add("show");
+    }
+}
+</script>
+
+</body>
+</html>
